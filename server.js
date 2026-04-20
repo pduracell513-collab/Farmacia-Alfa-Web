@@ -1,8 +1,11 @@
 const express = require('express');
+const path = require('path'); // Añadido para manejar rutas de archivos
 const app = express();
 
 app.use(express.json());
-app.use(express.static('public'));
+
+// Ajuste para que Render siempre encuentre la carpeta public
+app.use(express.static(path.join(__dirname, 'public')));
 
 let productos = [
   { id: 1, nombre: "Paracetamol", precio: 30, categoria: "Analgésico", img: "https://via.placeholder.com/150" },
@@ -15,7 +18,6 @@ app.get('/api/productos', (req, res) => {
   res.json(productos);
 });
 
-
 app.post('/api/productos', (req, res) => {
   const nuevo = req.body;
   nuevo.id = productos.length + 1;
@@ -23,15 +25,18 @@ app.post('/api/productos', (req, res) => {
   res.json(nuevo);
 });
 
-// Eliminar producto
 app.delete('/api/productos/:id', (req, res) => {
   productos = productos.filter(p => p.id != req.params.id);
   res.send("Producto eliminado");
 });
 
-// IMPORTANTE PARA AZURE
+// Esta ruta ayuda a que si refrescas la página, no te salga error 404
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
-  console.log("Servidor en puerto " + PORT);
+  console.log("Servidor ejecutándose en el puerto " + PORT);
 });
