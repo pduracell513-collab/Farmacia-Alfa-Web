@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Farmacia Alfa-Web</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>💊 FARMACIA ALFA-WEB</h1>
+  <p>Tu salud es nuestra prioridad</p>
+</header>
+
+<main>
+
+  <!-- BUSCADOR -->
+  <input type="text" id="buscador" placeholder="Buscar medicamento..." onkeyup="filtrar()">
+
+  <!-- CATEGORÍAS -->
+  <select id="categoria" onchange="filtrarCategoria()">
+    <option value="">Todas las categorías</option>
+    <option value="Analgésico">Analgésicos</option>
+    <option value="Jarabes">Jarabes</option>
+    <option value="Vitaminas">Vitaminas</option>
+  </select>
+
+  <!-- PRODUCTOS -->
+  <section id="productos" class="grid"></section>
+
+  <!-- FORMULARIO -->
+  <section class="formulario">
+    <h2>Agregar medicamento</h2>
+    <input id="nombre" placeholder="Nombre">
+    <input id="precio" placeholder="Precio">
+    <input id="categoriaInput" placeholder="Categoría">
+    <input id="img" placeholder="URL imagen">
+    <button onclick="agregar()">Agregar</button>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 Farmacia Alfa-Web</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

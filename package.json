@@ -1,0 +1,14 @@
+{
+  "name": "farmacia-alfa-web",
+  "version": "1.0.0",
+  "description": "Sistema web de farmacia",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "tu_nombre",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.22.1"
+  }
+}
